@@ -10,6 +10,8 @@ def validate(text):
         raise ValueError("entry text must be a single line")
     if text != text.strip():
         raise ValueError("entry text must not have leading or trailing whitespace")
+    if not text.endswith("."):
+        raise ValueError("entry text must end with a period")
     for phrase in (
         "fourth 2 a.m. opening",
         "nothing new has moved in",
